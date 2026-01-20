@@ -9,6 +9,7 @@ import { Menu } from 'lucide-react';
 const navLinks = [
   { href: '#fitur', label: 'Fitur' },
   { href: '#harga', label: 'Harga' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 export function Header() {

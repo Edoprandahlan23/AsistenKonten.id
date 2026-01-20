@@ -2,52 +2,50 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CalendarDays, Sparkles, TrendingUp, Image as ImageIcon } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-interface FeatureProps {
+interface FeatureBenefit {
   icon: LucideIcon;
-  title: string;
-  description: string;
+  feature: string;
+  benefit: string;
 }
 
-const features: FeatureProps[] = [
+const featureBenefits: FeatureBenefit[] = [
   {
     icon: CalendarDays,
-    title: 'Kalender Konten AI',
-    description: 'Dapatkan rencana konten 30 hari penuh ide segar yang disesuaikan untuk bisnismu.',
+    feature: 'Kalender Konten 30 Hari',
+    benefit: 'Konsisten posting tanpa perlu mikir tiap hari.',
   },
   {
     icon: Sparkles,
-    title: 'Magic Caption',
-    description: 'Buat caption menarik dengan berbagai gaya bahasa (Gaul, Profesional, Soft Sell) dalam sekejap.',
+    feature: 'AI Caption Lokal',
+    benefit: 'Bahasa yang nyambung sama selera pasar Indonesia.',
   },
   {
     icon: TrendingUp,
-    title: 'Trend Hijacker',
-    description: 'Temukan topik & hashtag yang sedang viral agar kontenmu tidak ketinggalan zaman.',
-  },
-  {
-    icon: ImageIcon,
-    title: 'Visual Brief',
-    description: 'Dapatkan ide visual dan arahan kreatif untuk gambar pendukung kontenmu.',
+    feature: 'Trend Hijacker',
+    benefit: 'Kontenmu selalu relevan dengan apa yang lagi viral.',
   },
 ];
 
 export function Features() {
   return (
-    <section id="fitur" className="container py-24 sm:py-32 space-y-8">
-      <h2 className="text-3xl lg:text-4xl font-bold md:text-center font-headline">
-        Fitur Unggulan Kami
-      </h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {features.map(({ icon: Icon, title, description }) => (
-          <Card key={title} className="bg-card/50 backdrop-blur-sm transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
-            <CardHeader>
-              <div className="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4">
-                <Icon className="w-6 h-6" />
-              </div>
-              <CardTitle>{title}</CardTitle>
-            </CardHeader>
-            <CardContent>{description}</CardContent>
-          </Card>
+    <section id="fitur" className="container py-24 sm:py-32">
+      <div className="max-w-4xl mx-auto text-center">
+        <h2 className="text-3xl lg:text-4xl font-bold font-headline mb-4">
+          Bukan Sekedar Fitur, Ini Manfaatnya
+        </h2>
+        <p className="text-lg text-muted-foreground mb-12">
+            Setiap fitur dirancang untuk memberikan hasil nyata bagi bisnis Anda.
+        </p>
+      </div>
+      <div className="grid md:grid-cols-3 gap-8">
+        {featureBenefits.map(({ icon: Icon, feature, benefit }) => (
+            <div key={feature} className="text-center">
+                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <Icon className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">{feature}</h3>
+                <p className="text-muted-foreground">{benefit}</p>
+          </div>
         ))}
       </div>
     </section>
