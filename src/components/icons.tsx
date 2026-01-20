@@ -1,24 +1,32 @@
 import type { SVGProps } from 'react';
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
-    <svg width="200" height="52" viewBox="0 0 200 52" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <g transform="translate(88 8)">
-            <path
-                d="M12 .5L14.5 9.5L23.5 12L14.5 14.5L12 23.5L9.5 14.5L.5 12L9.5 9.5z"
-                fill="hsl(var(--accent))"
-            />
+    <svg width="240" height="52" viewBox="0 0 240 52" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <g>
+            <g transform="translate(4, 2)">
+                <path 
+                    d="M21 2C10.4 2 2 9.2 2 19C2 28.8 10.4 36 21 36C23.3 36 25.5 35.6 27.5 34.8L37 40L34.2 31.4C38.3 28.4 41 24 41 19C41 9.2 31.6 2 21 2Z"
+                    fill="hsl(var(--primary))"
+                />
+                 <path 
+                    d="M21 10L23.58 15.42L29 16L24.21 19.82L25.83 25L21 21.8L16.17 25L17.79 19.82L13 16L18.42 15.42L21 10Z"
+                    fill="hsl(var(--primary-foreground))"
+                />
+            </g>
+            
+            <text
+                x="50"
+                y="38"
+                className="font-headline text-3xl font-extrabold"
+                style={{ fill: "hsl(var(--foreground))" }}
+            >
+                AsistenKonten
+                <tspan className="font-semibold" style={{ fill: "hsl(var(--accent))" }}>.id</tspan>
+            </text>
         </g>
-        <text
-        x="0"
-        y="48"
-        className="font-headline text-xl font-extrabold"
-        style={{ fill: "hsl(var(--primary))" }}
-        >
-        AsistenKonten
-        <tspan className="font-semibold" style={{ fill: "hsl(var(--accent))" }}>.id</tspan>
-        </text>
     </svg>
 );
+
 
 export const LoadingSpinner = (props: SVGProps<SVGSVGElement>) => (
     <svg
