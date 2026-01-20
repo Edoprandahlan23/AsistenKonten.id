@@ -82,6 +82,7 @@ export default function DashboardPage() {
       setCalendarData(result.calendar);
     } catch (e) {
       setError('Gagal membuat kalender konten. Model AI sepertinya sedang sibuk. Silakan coba lagi beberapa saat.');
+      setCalendarData([]);
       console.error(e);
     } finally {
       setIsLoadingCalendar(false);
