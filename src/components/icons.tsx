@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react';
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
-    <svg width="240" height="52" viewBox="0 0 240 52" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg width="215" height="52" viewBox="0 0 215 52" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
         <g>
             <g transform="translate(4, 2)">
                 <path 
@@ -16,8 +16,8 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => (
             
             <text
                 x="50"
-                y="38"
-                className="font-headline text-3xl font-extrabold"
+                y="35"
+                className="font-headline text-2xl font-extrabold"
                 style={{ fill: "hsl(var(--foreground))" }}
             >
                 AsistenKonten
