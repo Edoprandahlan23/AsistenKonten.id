@@ -81,7 +81,7 @@ export default function DashboardPage() {
       const result = await generate30DayContentCalendar(data);
       setCalendarData(result.calendar);
     } catch (e) {
-      setError('Gagal membuat kalender konten. Coba lagi nanti.');
+      setError('Gagal membuat kalender konten. Model AI sepertinya sedang sibuk. Silakan coba lagi beberapa saat.');
       console.error(e);
     } finally {
       setIsLoadingCalendar(false);
