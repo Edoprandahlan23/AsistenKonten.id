@@ -3,8 +3,8 @@
     {
       "id": "hero-image",
       "description": "Mockup of the AsistenKonten.id application showing content generation.",
-      "imageUrl": "https://images.unsplash.com/photo-1629697776809-f37ceac39e77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzY4ODgyNzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "app mockup"
+      "imageUrl": "https://images.unsplash.com/photo-1616469829935-c2f334a09c26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzb2NpYWwlMjBtZWRpYSUyMGFwcCUyMG1vY2t1cHxlbnwwfHx8fDE3MjE0MDYyOTB8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "social media app"
     },
     {
       "id": "feature-calendar",
