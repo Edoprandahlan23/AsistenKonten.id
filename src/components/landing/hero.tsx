@@ -24,7 +24,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="z-10">
+      <div className="z-10 relative">
         {heroImage && (
              <Image
                 src={heroImage.imageUrl}
@@ -35,6 +35,14 @@ export function Hero() {
                 data-ai-hint={heroImage.imageHint}
               />
         )}
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+            <div className="bg-gray-900/40 backdrop-blur-sm p-6 rounded-xl text-center text-white max-w-sm">
+                <h3 className="text-xl font-bold font-headline">AsistenKonten.id</h3>
+                <p className="text-base mt-2">
+                    Asisten AI yang buatin kalender konten 30 hari & caption viral khusus buat brand UMKM kamu.
+                </p>
+            </div>
+        </div>
       </div>
 
       <div className="shadow"></div>
