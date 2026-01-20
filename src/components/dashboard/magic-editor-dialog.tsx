@@ -23,6 +23,8 @@ import { LoadingSpinner } from '@/components/icons';
 import { generateSocialMediaCaptions } from '@/ai/flows/generate-social-media-captions';
 import { suggestTrendingTopics } from '@/ai/flows/suggest-trending-topics';
 import { generateVisualBrief } from '@/ai/flows/generate-visual-briefs';
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Terminal } from 'lucide-react';
 
 type BrandInfo = {
   brandName: string;
@@ -55,6 +57,7 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
   
   const [visuals, setVisuals] = useState<string[]>([]);
   const [isGeneratingVisuals, setIsGeneratingVisuals] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof CaptionStyleSchema>>({
     resolver: zodResolver(CaptionStyleSchema),
@@ -63,26 +66,42 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
 
   const handleGenerateCaption = async (data: z.infer<typeof CaptionStyleSchema>) => {
     setIsGeneratingCaption(true);
-    const result = await generateSocialMediaCaptions({
-      ...brandInfo,
-      topic: dayData.contentIdea,
-      writingStyle: data.writingStyle,
-    });
-    setCaption(result.caption);
-    setIsGeneratingCaption(false);
-
-    // Also trigger visual brief generation
     setIsGeneratingVisuals(true);
-    const visualResult = await generateVisualBrief({ caption: result.caption });
-    setVisuals(visualResult.imageIdeas);
-    setIsGeneratingVisuals(false);
+    setError(null);
+    setCaption('');
+    setVisuals([]);
+    try {
+      const result = await generateSocialMediaCaptions({
+        ...brandInfo,
+        topic: dayData.contentIdea,
+        writingStyle: data.writingStyle,
+      });
+      setCaption(result.caption);
+      
+      const visualResult = await generateVisualBrief({ caption: result.caption });
+      setVisuals(visualResult.imageIdeas);
+    } catch (e) {
+      console.error(e);
+      setError('Gagal membuat konten. Model AI sedang kelebihan beban. Silakan coba lagi beberapa saat.');
+    } finally {
+        setIsGeneratingCaption(false);
+        setIsGeneratingVisuals(false);
+    }
   };
   
   const handleGenerateTrends = async () => {
     setIsGeneratingTrends(true);
-    const result = await suggestTrendingTopics(brandInfo);
-    setTrends({ topics: result.trendingTopics, hashtags: result.suggestedHashtags });
-    setIsGeneratingTrends(false);
+    setError(null);
+    setTrends({ topics: [], hashtags: [] });
+    try {
+      const result = await suggestTrendingTopics(brandInfo);
+      setTrends({ topics: result.trendingTopics, hashtags: result.suggestedHashtags });
+    } catch(e) {
+        console.error(e);
+        setError('Gagal mencari tren. Model AI sedang kelebihan beban. Silakan coba lagi beberapa saat.');
+    } finally {
+        setIsGeneratingTrends(false);
+    }
   }
 
   React.useEffect(() => {
@@ -91,6 +110,7 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
         setCaption('');
         setTrends({ topics: [], hashtags: [] });
         setVisuals([]);
+        setError(null);
     }
   }, [isOpen]);
 
@@ -103,6 +123,17 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
             <strong>Ide Konten:</strong> {dayData.contentIdea}
           </DialogDescription>
         </DialogHeader>
+
+        {error && (
+            <Alert variant="destructive">
+                <Terminal className="h-4 w-4" />
+                <AlertTitle>Terjadi Kesalahan</AlertTitle>
+                <AlertDescription>
+                    {error}
+                </AlertDescription>
+            </Alert>
+        )}
+
         <div className="grid md:grid-cols-2 gap-6 overflow-y-auto pr-4 flex-grow">
           {/* Left Column */}
           <div className="space-y-6">
@@ -134,8 +165,8 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" disabled={isGeneratingCaption}>
-                      {isGeneratingCaption && <LoadingSpinner className="mr-2 h-4 w-4 animate-spin" />}
+                    <Button type="submit" disabled={isGeneratingCaption || isGeneratingVisuals}>
+                      {(isGeneratingCaption || isGeneratingVisuals) && <LoadingSpinner className="mr-2 h-4 w-4 animate-spin" />}
                       Buat
                     </Button>
                   </form>
@@ -151,7 +182,7 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
                         <div className="w-full h-4 bg-muted rounded animate-pulse" />
                       </div>
                     ) : (
-                      <div className="text-sm bg-muted p-3 rounded-md relative group">
+                      caption && <div className="text-sm bg-muted p-3 rounded-md relative group">
                         <p className="text-muted-foreground whitespace-pre-wrap">{caption}</p>
                         <CopyButton textToCopy={caption} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
@@ -237,3 +268,5 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
     </Dialog>
   );
 }
+
+    
