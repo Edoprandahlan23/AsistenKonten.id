@@ -81,7 +81,6 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
       const visualResult = await generateVisualBrief({ caption: result.caption });
       setVisuals(visualResult.imageIdeas);
     } catch (e) {
-      console.error(e);
       setError('Gagal membuat konten. Model AI sedang kelebihan beban. Silakan coba lagi beberapa saat.');
     } finally {
         setIsGeneratingCaption(false);
@@ -97,7 +96,6 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
       const result = await suggestTrendingTopics(brandInfo);
       setTrends({ topics: result.trendingTopics, hashtags: result.suggestedHashtags });
     } catch(e) {
-        console.error(e);
         setError('Gagal mencari tren. Model AI sedang kelebihan beban. Silakan coba lagi beberapa saat.');
     } finally {
         setIsGeneratingTrends(false);
@@ -268,5 +266,3 @@ export function MagicEditorDialog({ isOpen, onOpenChange, dayData, brandInfo }: 
     </Dialog>
   );
 }
-
-    
