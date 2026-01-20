@@ -1,10 +1,16 @@
 import type { SVGProps } from 'react';
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
-    <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg width="200" height="52" viewBox="0 0 200 52" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <g transform="translate(88 8)">
+            <path
+                d="M12 .5L14.5 9.5L23.5 12L14.5 14.5L12 23.5L9.5 14.5L.5 12L9.5 9.5z"
+                fill="hsl(var(--accent))"
+            />
+        </g>
         <text
         x="0"
-        y="21"
+        y="48"
         className="font-headline text-xl font-extrabold"
         style={{ fill: "hsl(var(--primary))" }}
         >
