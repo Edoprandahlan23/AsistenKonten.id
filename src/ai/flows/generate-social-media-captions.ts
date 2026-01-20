@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
   name: 'generateSocialMediaCaptionsPrompt',
   input: {schema: GenerateSocialMediaCaptionsInputSchema},
   output: {schema: GenerateSocialMediaCaptionsOutputSchema},
-  prompt: `You are a social media expert. You will generate a social media caption based on the following information:
+  prompt: `You are a social media expert. You will generate a social media caption in Indonesian based on the following information:
 
 Brand Name: {{{brandName}}}
 Business Type: {{{businessType}}}
@@ -40,7 +40,7 @@ Product Description: {{{productDescription}}}
 Writing Style: {{{writingStyle}}}
 Topic: {{{topic}}}
 
-Generate a caption that is appropriate for the brand, business, and writing style.`, 
+Generate a caption that is appropriate for the brand, business, and writing style. The caption must be in Indonesian.`, 
 });
 
 const generateSocialMediaCaptionsFlow = ai.defineFlow(

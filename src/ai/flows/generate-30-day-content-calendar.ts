@@ -33,9 +33,9 @@ const generate30DayContentCalendarPrompt = ai.definePrompt({
   name: 'generate30DayContentCalendarPrompt',
   input: {schema: Generate30DayContentCalendarInputSchema},
   output: {schema: Generate30DayContentCalendarOutputSchema},
-  prompt: `You are a social media content expert.
+  prompt: `You are a social media content expert. Your task is to generate content in Indonesian.
 
-  You will generate a 30-day content calendar with daily content ideas based on the brand name, business type, and product description provided.
+  You will generate a 30-day content calendar with daily content ideas based on the brand name, business type, and product description provided. Make sure all content ideas are in Indonesian.
 
   Brand Name: {{{brandName}}}
   Business Type: {{{businessType}}}

@@ -1,17 +1,17 @@
 import type { SVGProps } from 'react';
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
-  <svg width="180" height="24" viewBox="0 0 180 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <text
-      x="0"
-      y="18"
-      className="font-headline text-xl font-bold"
-      style={{ fill: "hsl(var(--primary))" }}
-    >
-      AsistenKonten
-      <tspan style={{ fill: "hsl(var(--accent))" }}>.id</tspan>
-    </text>
-  </svg>
+    <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <text
+        x="0"
+        y="21"
+        className="font-headline text-xl font-extrabold"
+        style={{ fill: "hsl(var(--primary))" }}
+        >
+        AsistenKonten
+        <tspan className="font-semibold" style={{ fill: "hsl(var(--accent))" }}>.id</tspan>
+        </text>
+    </svg>
 );
 
 export const LoadingSpinner = (props: SVGProps<SVGSVGElement>) => (

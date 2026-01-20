@@ -31,12 +31,12 @@ const prompt = ai.definePrompt({
   name: 'suggestTrendingTopicsPrompt',
   input: {schema: SuggestTrendingTopicsInputSchema},
   output: {schema: SuggestTrendingTopicsOutputSchema},
-  prompt: `You are a social media expert for Indonesian UMKM businesses. Your goal is to suggest trending topics and hashtags that are relevant to the business, so they can increase content visibility and engagement.
+  prompt: `You are a social media expert for Indonesian UMKM businesses. Your goal is to suggest trending topics and hashtags that are relevant to the business, so they can increase content visibility and engagement. All output must be in Indonesian.
 
   Business Type: {{{businessType}}}
   Product Description: {{{productDescription}}}
 
-  Suggest 5 trending topics and 5 relevant hashtags:
+  Suggest 5 trending topics and 5 relevant hashtags in Indonesian:
   Format your output as JSON:
   {
     "trendingTopics": ["topic1", "topic2", "topic3", "topic4", "topic5"],

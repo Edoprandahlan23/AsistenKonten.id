@@ -29,7 +29,7 @@ const prompt = ai.definePrompt({
   name: 'generateVisualBriefPrompt',
   input: {schema: GenerateVisualBriefInputSchema},
   output: {schema: GenerateVisualBriefOutputSchema},
-  prompt: `You are a social media marketing expert. Generate 3 image ideas based on the following text caption:\n\n{{caption}}\n\nFormat your response as a JSON array of strings.`, 
+  prompt: `You are a social media marketing expert. Generate 3 image ideas in Indonesian based on the following text caption:\n\n{{caption}}\n\nFormat your response as a JSON array of strings.`, 
 });
 
 const generateVisualBriefFlow = ai.defineFlow(
