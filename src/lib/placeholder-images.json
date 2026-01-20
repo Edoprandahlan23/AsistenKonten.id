@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Abstract image representing social media and content creation",
+      "imageUrl": "https://images.unsplash.com/photo-1643454537995-0d10275aef3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMHNvY2lhbCUyMG1lZGlhfGVufDB8fHx8MTc2ODg4MDg4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract social media"
+    },
+    {
+      "id": "feature-calendar",
+      "description": "An image of a calendar for the AI Content Calendar feature",
+      "imageUrl": "https://images.unsplash.com/photo-1676276375581-da33fe6d1c8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYWxlbmRhciUyMHBsYW5uaW5nfGVufDB8fHx8MTc2ODg4MDg4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calendar planning"
+    },
+    {
+      "id": "feature-caption",
+      "description": "An image representing writing for the Magic Caption feature",
+      "imageUrl": "https://images.unsplash.com/photo-1645343110112-a3f932150fc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMHRleHR8ZW58MHx8fHwxNzY4ODgwODg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing text"
+    },
+    {
+      "id": "feature-trend",
+      "description": "An image of a graph for the Trend Hijacker feature",
+      "imageUrl": "https://images.unsplash.com/photo-1738082956257-06cde4444b1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwZ3JhcGh8ZW58MHx8fHwxNzY4ODMxNDk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data graph"
+    },
+    {
+      "id": "feature-visual",
+      "description": "An image of a camera for the Visual Brief feature",
+      "imageUrl": "https://images.unsplash.com/photo-1536632087471-3cf3f2986328?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaG90byUyMGNhbWVyYXxlbnwwfHx8fDE3Njg4ODA4ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "photo camera"
+    }
+  ]
 }
