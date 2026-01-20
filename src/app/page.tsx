@@ -4,7 +4,7 @@ import { SocialProof } from '@/components/landing/social-proof';
 import { PainPoint } from '@/components/landing/pain-point';
 import { Features } from '@/components/landing/features';
 import { HowItWorks } from '@/components/landing/how-it-works';
-import { Pricing } from '@/components/landing/pricing';
+import { Support } from '@/components/landing/support';
 import { Faq } from '@/components/landing/faq';
 import { FinalCta } from '@/components/landing/final-cta';
 import { Footer } from '@/components/landing/footer';
@@ -19,7 +19,7 @@ export default function Home() {
         <PainPoint />
         <Features />
         <HowItWorks />
-        <Pricing />
+        <Support />
         <Faq />
         <FinalCta />
       </main>
